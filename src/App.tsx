@@ -1,7 +1,7 @@
 import React from 'react';
 import './App.css';
 
-
+//Our components
 import StockList from './components/StockList';
 import StockChart from './components/StockChart';
 import StockOrderMenu from './components/StockOrderMenu';
