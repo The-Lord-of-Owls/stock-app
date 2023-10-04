@@ -9,15 +9,15 @@ import StockOrderList from './components/StockOrderList';
 import NavBar from './components/NavBar';
 
 function App() {
-  return (
-    <div className="App">
-        <NavBar />
-        <StockList />
-		<StockChart />
-		<StockOrderMenu />
-		<StockOrderList />
-    </div>
-  );
+	return (
+		<div className="App">
+			<NavBar />
+			<StockList />
+			<StockChart />
+			<StockOrderMenu />
+			<StockOrderList />
+		</div>
+	);
 }
 
 export default App;
