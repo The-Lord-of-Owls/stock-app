@@ -4,19 +4,21 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
+//Theme provider
+import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
+
 //State management
 import store from './redux/store'
 import { Provider } from 'react-redux'
 
-const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-);
-root.render(
-  <React.StrictMode>
-	<Provider store={store}>
-	    <App />
-	</Provider>
-  </React.StrictMode>
+ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+	<React.StrictMode>
+		<Provider store={store}>
+			<ThemeProvider theme={createTheme({ palette: { mode: 'dark' } })}>
+				<App />
+			</ThemeProvider>
+		</Provider>
+	</React.StrictMode>
 );
 
 // If you want to start measuring performance in your app, pass a function
