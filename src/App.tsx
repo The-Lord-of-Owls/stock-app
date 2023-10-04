@@ -1,11 +1,11 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
 
 
 import StockList from './components/StockList';
 import StockChart from './components/StockChart';
 import StockOrderMenu from './components/StockOrderMenu';
+import StockOrderList from './components/StockOrderList';
 
 function App() {
   return (
@@ -14,6 +14,7 @@ function App() {
         <StockList />
 		<StockChart />
 		<StockOrderMenu />
+		<StockOrderList />
     </div>
   );
 }
