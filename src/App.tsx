@@ -6,11 +6,12 @@ import StockList from './components/StockList';
 import StockChart from './components/StockChart';
 import StockOrderMenu from './components/StockOrderMenu';
 import StockOrderList from './components/StockOrderList';
+import NavBar from './components/NavBar';
 
 function App() {
   return (
     <div className="App">
-        <h1>Owl_Stocks | A stock order management app</h1>
+        <NavBar />
         <StockList />
 		<StockChart />
 		<StockOrderMenu />
