@@ -14,13 +14,14 @@ export interface Stock {
 }
 
 export interface StockListState {
-	selected?: string
+	selected: string
 	stocks: {
 		[propName: string]: Stock
 	}
 }
 
 const initialState: StockListState = {
+	selected: 'none',
 	stocks: {
 		none: {
 			name: 'none',
@@ -42,7 +43,7 @@ export const StockListSlice: Slice = createSlice({
 				state.selected = action.payload
 		},
 		clearSelectedStock: (state) => {				//no payload
-			state.selected = null
+			state.selected = 'none'
 		},
 		addStock: (state, action): void => {			//payload is a stock
 			//For adding a stored stock
@@ -60,7 +61,7 @@ export const StockListSlice: Slice = createSlice({
 	}
 })
 
-export const { addStock, removeStock, updateStock } = StockListSlice.actions
+export const { setSelectedStock, clearSelectedStock, addStock, removeStock, updateStock } = StockListSlice.actions
 export default StockListSlice.reducer
 
 
