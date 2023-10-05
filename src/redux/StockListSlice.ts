@@ -21,7 +21,15 @@ export interface StockListState {
 }
 
 const initialState: StockListState = {
-	stocks: {}
+	stocks: {
+		none: {
+			name: 'none',
+			symbol: 'none',
+			price: 0,
+			marketCap: 0,
+			priceHistory: []
+		}
+	}
 }
 
 //Creating our slice
