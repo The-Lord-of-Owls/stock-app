@@ -16,7 +16,7 @@ function StockList(): React.JSX.Element {
 
 		<Paper elevation={3} style={{ padding: '10px' }}>
 			{stocks.map( ( stock ) => {
-				return stock[1].name !== 'none' ? <Button variant="contained" color="primary" sx={{width: '90%', margin: '10px'}} onClick={() => dispatch( setSelectedStock( stock[1].name ) )}>
+				return stock[1].name !== 'none' ? <Button key={stock[0]} variant="contained" color="primary" sx={{width: '90%', margin: '10px'}} onClick={() => dispatch( setSelectedStock( stock[1].name ) )}>
 					{stock[1].name} | {stock[1].symbol} | {stock[1].price} | {stock[1].marketCap}
 				</Button> : null
 			} )}

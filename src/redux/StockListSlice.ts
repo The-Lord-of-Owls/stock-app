@@ -1,13 +1,13 @@
 import { Slice, createSlice } from '@reduxjs/toolkit'
 
 export interface StockHistory {
-	date: number
-	price: number
+	readonly date: number
+	readonly price: number
 }
 
 export interface Stock {
-	name: string
-	symbol: string
+	readonly name: string
+	readonly symbol: string
 	price: number
 	marketCap: number
 	priceHistory: Array<StockHistory>
