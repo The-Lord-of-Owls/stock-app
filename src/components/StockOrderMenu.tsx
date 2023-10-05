@@ -33,7 +33,7 @@ function StockOrderMenu(): React.JSX.Element {
 		onSubmit: (values): void => addStockOrder( values )
 	})
 
-	return <Box sx={{maxWidth: '500px'}}>
+	return <Box sx={{maxWidth: '800px'}}>
 		<Typography variant="h2" component="div" sx={{textAlign: 'center'}}>Create Order</Typography>
 
 		<Typography variant="h6" component="div">Selected Stock: {selectedStock}</Typography>
@@ -62,9 +62,6 @@ function StockOrderMenu(): React.JSX.Element {
 				<Typography variant="h4" component="div" sx={{textAlign: 'center'}}>Add Order</Typography>
 			</Button>
 		</form>
-
-
-
 	</Box>
 }
 
