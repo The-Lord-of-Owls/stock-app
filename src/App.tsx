@@ -1,4 +1,4 @@
-import React, { useMemo, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import './App.css';
 
 //Our components
@@ -8,13 +8,10 @@ import StockOrderMenu from './components/StockOrderMenu';
 import StockOrderList from './components/StockOrderList';
 import NavBar from './components/NavBar';
 
-import { useSelector, useDispatch } from 'react-redux'
-import type { StockListState } from './redux/StockListSlice'
+import { useDispatch } from 'react-redux'
 import { addStock } from './redux/StockListSlice'
 
 function App() {
-	const stockList = useSelector( ( state: { stockList: StockListState } ) => state.stockList )
-	const stocks = useMemo( () =>	Object.entries( stockList.stocks ),	[stockList.stocks] )
 	const dispatch = useDispatch()
 
 	useEffect( () => {
@@ -27,7 +24,7 @@ function App() {
 				priceHistory: []
 			} ))
 		}
-	}, [])
+	}, [dispatch])
 
 	return (
 		<div className="App">

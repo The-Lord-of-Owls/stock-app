@@ -12,8 +12,8 @@ function StockOrderMenu(): React.JSX.Element {
 	const stockList = useSelector( ( state: { stockList: StockListState } ) => state.stockList )
 
 	const selectedStock = useMemo( (): string =>		stockList.selected || "none", 						[stockList.selected] )
-	const selectedStockSymbol = useMemo( (): string =>	stockList.stocks[selectedStock].symbol || "none",	[stockList.selected] )
-	const selectedStockPrice = useMemo( (): number =>	stockList.stocks[selectedStock].price || 0,			[stockList.selected] )
+	const selectedStockSymbol = useMemo( (): string =>	stockList.stocks[selectedStock].symbol || "none",	[selectedStock, stockList.stocks] )
+	const selectedStockPrice = useMemo( (): number =>	stockList.stocks[selectedStock].price || 0,			[selectedStock, stockList.stocks] )
 
 
 	function addStockOrder( values: { orderType: string, targetPrice: string} ) {
