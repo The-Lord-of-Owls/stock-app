@@ -14,25 +14,40 @@ export interface Stock {
 }
 
 export interface StockListState {
-	stocks: Array<Stock>
+	selected?: string
+	stocks: {
+		[propName: string]: Stock
+	}
 }
 
 const initialState: StockListState = {
-	stocks: []
+	stocks: {}
 }
 
+//Creating our slice
 export const StockListSlice: Slice = createSlice({
 	name: 'stockList',
-	initialState,
+	initialState,										//initial state values set here
 	reducers: {
-		addStock: (): void => {
+		setSelectedStock: (state, action) => {			//payload is a string
+			if ( state.stocks[ action.payload ] !== undefined )		//We only set the selected stock if the selection is actually in the stocks object
+				state.selected = action.payload
+		},
+		clearSelectedStock: (state) => {				//no payload
+			state.selected = null
+		},
+		addStock: (state, action): void => {			//payload is a stock
 			//For adding a stored stock
+			state.stocks[ action.payload.name ] = action.payload
 		},
-		removeStock: (): void => {
+		removeStock: (state, action): void => {			//payload is a string
 			//For removing a stored stock
+			state.stocks[ action.payload ] = null
 		},
-		updateStock: (): void => {
+		updateStock: (state, action): void => {			//payload is a Stock
 			//For updating a stored stock
+			if ( state.stocks[ action.payload.name ] !== undefined )	//We only update stocks that are in the table
+				state.stocks[ action.payload.name ] = action.payload
 		}
 	}
 })
