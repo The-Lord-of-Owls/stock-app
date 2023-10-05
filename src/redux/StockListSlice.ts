@@ -42,7 +42,7 @@ export const StockListSlice: Slice = createSlice({
 			if ( state.stocks[ action.payload ] !== undefined )		//We only set the selected stock if the selection is actually in the stocks object
 				state.selected = action.payload
 		},
-		clearSelectedStock: (state) => {				//no payload
+		clearSelectedStock: (state, action) => {				//no payload
 			state.selected = 'none'
 		},
 		addStock: (state, action): void => {			//payload is a stock

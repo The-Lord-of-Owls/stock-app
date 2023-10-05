@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 import type { StockListState } from '../redux/StockListSlice'
+import { clearSelectedStock } from '../redux/StockListSlice'
 
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
@@ -15,6 +16,7 @@ function StockOrderMenu(): React.JSX.Element {
 	const selectedStockSymbol = useMemo( (): string =>	stockList.stocks[selectedStock].symbol || "none",	[selectedStock, stockList.stocks] )
 	const selectedStockPrice = useMemo( (): number =>	stockList.stocks[selectedStock].price || 0,			[selectedStock, stockList.stocks] )
 
+	const dispatch = useDispatch()
 
 	function addStockOrder( values: { orderType: string, targetPrice: string} ) {
 		//Add the order into state management for orders
@@ -62,6 +64,10 @@ function StockOrderMenu(): React.JSX.Element {
 				<Typography variant="h4" component="div" sx={{textAlign: 'center'}}>Add Order</Typography>
 			</Button>
 		</form>
+
+		<Button type="submit" variant="contained" color="primary" fullWidth style={{ marginTop: '1rem' }}>
+			<Typography variant="h4" component="div" sx={{textAlign: 'center'}} onClick={() => dispatch( clearSelectedStock('')) }>Clear Selected Stock</Typography>
+		</Button>
 	</Box>
 }
 
